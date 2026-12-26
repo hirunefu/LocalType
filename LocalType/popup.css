@@ -1,0 +1,664 @@
+:root {
+  --bg: #f4efe5;
+  --surface: #fffcf7;
+  --surface-raised: #fffefb;
+  --ink: #242b29;
+  --ink-soft: #39433f;
+  --muted: #6b6255;
+  --line: #e6ddce;
+  --line-strong: #d9cdba;
+  --accent: #b0452d;
+  --accent-strong: #94351f;
+  --accent-soft: #f7e7df;
+  --focus: rgba(176, 69, 45, 0.26);
+  --font-ui: "Yu Gothic UI", "YuGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+  --font-serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "Times New Roman", serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  width: 380px;
+  background: var(--bg);
+}
+
+body {
+  width: 380px;
+  max-height: 580px;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(120% 64% at 100% 0%, #fdf8ee 0%, rgba(253, 248, 238, 0) 64%),
+    linear-gradient(180deg, #f6f1e7 0%, #f2ecdf 100%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(176, 69, 45, 0.16);
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+}
+
+/* ── ヘッダー ───────────────────────────── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding-bottom: 1px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #bd4e34 0%, #a33d26 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 3px 8px -3px rgba(112, 42, 22, 0.5);
+  color: #fff8ee;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.025em;
+}
+
+.brand-tagline {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 132px;
+  overflow: hidden;
+  padding: 4px 10px 4px 9px;
+  border: 1px solid rgba(112, 96, 74, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.74);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.72;
+}
+
+.badge:empty {
+  display: none;
+}
+
+/* ── サイト名 ───────────────────────────── */
+
+.site-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 0 2px;
+}
+
+.site-label {
+  flex: none;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+}
+
+#site {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 設定パネル ─────────────────────────── */
+
+.panel {
+  min-inline-size: 0;
+  margin: 10px 0 0;
+  padding: 5px 14px 13px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 26px -22px rgba(72, 53, 30, 0.55);
+}
+
+.panel legend {
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  line-height: 18px;
+}
+
+.field-head label {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.field-note {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.select-shell {
+  position: relative;
+}
+
+.select-shell::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  width: 5.5px;
+  height: 5.5px;
+  border-right: 1.6px solid var(--muted);
+  border-bottom: 1.6px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+select {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 30px 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+select:hover {
+  border-color: #cbbfa9;
+  background: #fffdf8;
+}
+
+select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* 試し書き */
+
+.preview {
+  position: relative;
+  min-height: 78px;
+  margin-top: 9px;
+  padding: 22px 12px 8px;
+  overflow: hidden;
+  border: 1px solid #ebe2d3;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #f9f4ea 0%, #f5efe3 100%);
+  box-shadow: inset 0 1px 2px rgba(88, 66, 38, 0.05);
+  color: #2b2c29;
+  font-family: var(--preview-font, "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "Times New Roman", serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.preview::before {
+  content: "試し書き";
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+
+/* 太さ・字間 */
+
+.field-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 14px;
+  margin-top: 9px;
+}
+
+#amount {
+  color: var(--accent-strong);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+  appearance: auto;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="range"]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ボタン */
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    transform 0.08s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  flex: 1 1 auto;
+  border-color: #26312f;
+  background: linear-gradient(180deg, #33413e 0%, #232e2c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 5px 12px -7px rgba(20, 30, 28, 0.65);
+  color: #fffaf2;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3b4b47 0%, #293633 100%);
+}
+
+.btn-quiet {
+  flex: 0 0 auto;
+  min-width: 92px;
+  border-color: var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  border-color: #c5b7a1;
+  background: #faf5ec;
+  color: var(--ink);
+}
+
+/* ── 状態メッセージ ─────────────────────── */
+
+.status {
+  min-height: 17px;
+  margin: 7px 2px 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+/* ── 登録サイト一覧 ─────────────────────── */
+
+.sites-panel {
+  margin-top: 2px;
+  border-top: 1px solid rgba(112, 94, 70, 0.14);
+}
+
+.sites-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px 5px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sites-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sites-summary::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.16s ease;
+}
+
+.sites-panel[open] .sites-summary::before {
+  transform: rotate(45deg);
+}
+
+.sites-summary:hover {
+  color: var(--ink);
+}
+
+.sites-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 5px;
+}
+
+#sites {
+  max-height: 66px;
+  margin: 0 0 2px;
+  padding: 0 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cdbfa9 transparent;
+}
+
+#sites::-webkit-scrollbar {
+  width: 4px;
+}
+
+#sites::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cdbfa9;
+}
+
+#sites::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#sites:empty::before {
+  content: "まだ登録されたサイトはありません。";
+  display: block;
+  padding: 2px 0 6px 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#sites > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0 4px 16px;
+  border-bottom: 1px solid rgba(112, 94, 70, 0.11);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#sites > div:last-child {
+  border-bottom: none;
+}
+
+#sites > div > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sites > div > button {
+  flex: none;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid rgba(118, 101, 79, 0.32);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+#sites > div > button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+#sites > div > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#sites > div > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── フッター ───────────────────────────── */
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  margin: 7px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  list-style: none;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.facts li + li::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b3a48e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LocalType</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">字</span>
+        <div class="brand-copy">
+          <h1 class="brand-name">LocalType</h1>
+          <p class="brand-tagline">サイトごとのフォント設定</p>
+        </div>
+      </div>
+      <span id="badge" class="badge">未設定</span>
+    </header>
+
+    <div class="site-bar">
+      <span class="site-label">このサイト</span>
+      <strong id="site">確認中…</strong>
+    </div>
+
+    <fieldset id="controls" class="panel" disabled>
+      <legend>文字の設定</legend>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="font">フォント</label>
+          <span class="field-note">このPCの書体</span>
+        </div>
+        <div class="select-shell">
+          <select id="font" name="font"></select>
+        </div>
+      </div>
+
+      <div id="preview" class="preview">春はあけぼの。朝の光と青い空。<br>LocalType 0123456789</div>
+
+      <div class="field-row">
+        <div class="field field-weight">
+          <div class="field-head">
+            <label for="weight">太さ</label>
+          </div>
+          <div class="select-shell">
+            <select id="weight" name="weight">
+              <option value="0" selected>元のまま</option>
+              <option value="400">400 標準</option>
+              <option value="500">500 中太</option>
+              <option value="600">600 やや太め</option>
+              <option value="700">700 太め</option>
+            </select>
+          </div>
+        </div>
+        <div class="field field-spacing">
+          <div class="field-head">
+            <label for="spacing">字間</label>
+            <output id="amount" for="spacing">0.00em</output>
+          </div>
+          <input id="spacing" name="spacing" type="range" min="-2" max="10" step="1" value="0">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="save" class="btn btn-primary" type="button">適用する</button>
+        <button id="remove" class="btn btn-quiet" type="button">解除する</button>
+      </div>
+    </fieldset>
+
+    <p id="status" class="status" role="status"></p>
+
+    <details class="sites-panel">
+      <summary class="sites-summary">登録サイト一覧</summary>
+      <div id="sites"></div>
+    </details>
+
+    <ul class="facts" aria-label="ご利用にあたって">
+      <li>HTTPSのサイトのみ</li>
+      <li>このPCのフォント</li>
+      <li>サイトごとに許可</li>
+    </ul>
+  </div>
+</body>
+</html>
